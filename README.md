@@ -74,18 +74,18 @@ the public API endpoint is needed by this frontend.
 - **S3** stores clothing photos in a private bucket.
 - **DynamoDB** stores item IDs, titles, categories, and S3 object keys in `WardrobeItems`, keyed by `item_id`.
 
-| Method | Route | Lambda |
-| --- | --- | --- |
-| `POST` | `/upload` | `UploadClothingItem` |
-| `GET` | `/wardrobe` | `GetWardrobe` |
-| `PUT` | `/wardrobe/{item_id}` | `GetWardrobe` |
-| `DELETE` | `/wardrobe/{item_id}` | `GetWardrobe` |
-| `GET` | `/outfit` | `GetOutfitSuggestion` |
+| Method   | Route                 | Lambda                |
+| -------- | --------------------- | --------------------- |
+| `POST`   | `/upload`             | `UploadClothingItem`  |
+| `GET`    | `/wardrobe`           | `GetWardrobe`         |
+| `PUT`    | `/wardrobe/{item_id}` | `GetWardrobe`         |
+| `DELETE` | `/wardrobe/{item_id}` | `GetWardrobe`         |
+| `GET`    | `/outfit`             | `GetOutfitSuggestion` |
 
 ## Project structure
 
 ```text
-CC_project/
+cloudcloset/
 ├── api/
 │   └── config.mjs               Vercel function that returns API_URL
 ├── static/                       Website files and static assets
@@ -168,17 +168,18 @@ Follow these steps in order.
    - `REPLACE_WITH_ACCOUNT_ID` with your 12-digit AWS account ID.
 
    The policy already specifies `ap-south-1`.
+
 8. Name the policy `CloudClosetDataAccess` and save it.
 
 Use this role for all three functions. Do not attach `AdministratorAccess`.
 
 ### 4. Create and deploy the Lambda functions
 
-| Function name | ZIP | Handler |
-| --- | --- | --- |
-| `UploadClothingItem` | `lambdas/upload.zip` | `upload.lambda_handler` |
-| `GetWardrobe` | `lambdas/wardrobe.zip` | `wardrobe.lambda_handler` |
-| `GetOutfitSuggestion` | `lambdas/outfit.zip` | `outfit.lambda_handler` |
+| Function name         | ZIP                    | Handler                   |
+| --------------------- | ---------------------- | ------------------------- |
+| `UploadClothingItem`  | `lambdas/upload.zip`   | `upload.lambda_handler`   |
+| `GetWardrobe`         | `lambdas/wardrobe.zip` | `wardrobe.lambda_handler` |
+| `GetOutfitSuggestion` | `lambdas/outfit.zip`   | `outfit.lambda_handler`   |
 
 For each function:
 
@@ -201,13 +202,13 @@ If a function already exists, check its region, role, handler, and environment v
 4. Use payload format version **2.0**. Allow API Gateway to add permission to invoke the functions if asked.
 5. Open **CORS**, configure these settings, and save:
 
-   | Setting | Value |
-   | --- | --- |
-   | Allowed origin | `http://localhost:8000` |
-   | Allowed methods | `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS` |
-   | Allowed headers | `content-type` |
-   | Exposed headers | None |
-   | Allow credentials | No |
+   | Setting           | Value                                     |
+   | ----------------- | ----------------------------------------- |
+   | Allowed origin    | `http://localhost:8000`                   |
+   | Allowed methods   | `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS` |
+   | Allowed headers   | `content-type`                            |
+   | Exposed headers   | None                                      |
+   | Allow credentials | No                                        |
 
 6. Open **Stages**, use the `$default` stage, and turn on **Auto-deploy**. Route and integration changes will then deploy automatically.
 7. Copy the **Invoke URL**, for example `https://abc123.execute-api.ap-south-1.amazonaws.com`. It should have no route at the end.
@@ -226,10 +227,10 @@ Follow [Run locally](#run-locally), using the Invoke URL from Step 5. If you cha
 
 ## Troubleshooting
 
-| Problem | What to check |
-| --- | --- |
-| 403 or `Not Found` | Use the API Invoke URL from `ap-south-1` and check that the route and method exist. With `$default`, do not add a stage name to the URL. |
-| Browser CORS error | Match the CORS settings in Step 5, save them, and open the app at the exact allowed origin. |
-| Lambda returns 500 | Open **Lambda → function → Monitor → View CloudWatch logs**. Check the environment variables, role policy, and that the bucket and table are in Mumbai. |
-| Photo does not show after upload | Keep the bucket private. Check `BUCKET_NAME` on all functions and `s3:GetObject` in the role, then reload for a fresh URL. |
-| Lambda cannot be selected in API Gateway | Switch the console to Mumbai and confirm that the function exists there. |
+| Problem                                  | What to check                                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 403 or `Not Found`                       | Use the API Invoke URL from `ap-south-1` and check that the route and method exist. With `$default`, do not add a stage name to the URL.                |
+| Browser CORS error                       | Match the CORS settings in Step 5, save them, and open the app at the exact allowed origin.                                                             |
+| Lambda returns 500                       | Open **Lambda → function → Monitor → View CloudWatch logs**. Check the environment variables, role policy, and that the bucket and table are in Mumbai. |
+| Photo does not show after upload         | Keep the bucket private. Check `BUCKET_NAME` on all functions and `s3:GetObject` in the role, then reload for a fresh URL.                              |
+| Lambda cannot be selected in API Gateway | Switch the console to Mumbai and confirm that the function exists there.                                                                                |
