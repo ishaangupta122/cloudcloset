@@ -1,0 +1,15 @@
+# Local configuration
+.env
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local virtual environments
+.venv/
+
+# macOS metadata
+.DS_Store
+
+*.zip
+.env

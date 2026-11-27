@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4f0" />
+    <title>CloudCloset — Personal Wardrobe</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="shell nav">
+        <a class="brand" href="#top" aria-label="Closet home">
+          cloudCloset<span>.</span>
+        </a>
+      </div>
+    </div>
+
+    <main class="shell" id="top">
+      <header class="hero">
+        <div class="eyebrow">Your personal style space</div>
+        <h1>A wardrobe that works harder.</h1>
+        <p>
+          Build a look for the day, then keep your favorite pieces organized in
+          one place.
+        </p>
+      </header>
+
+      <section class="card outfit-card" aria-labelledby="outfitTitle">
+        <div class="cardhead">
+          <div>
+            <h2 class="title" id="outfitTitle">Your next look</h2>
+            <p class="hint">A considered combination from your wardrobe.</p>
+          </div>
+          <button id="generate" class="btn primary">Build my look</button>
+        </div>
+
+        <div class="look">
+          <div class="lookstage" id="stage" aria-label="Outfit preview"></div>
+          <div class="look-side">
+            <p class="look-intro">
+              Your outfit, selected from the pieces in your wardrobe.
+            </p>
+            <div class="lookparts" id="lookparts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card add-card" aria-labelledby="addTitle">
+        <div class="cardhead">
+          <div>
+            <h2 class="title" id="addTitle">Add a piece</h2>
+            <p class="hint">Add a photo and details to your wardrobe.</p>
+          </div>
+        </div>
+
+        <div class="add-layout">
+          <button
+            class="drop"
+            id="drop"
+            type="button"
+            aria-label="Choose a clothing photo">
+            <span id="dropHint">
+              <span class="upload-icon" aria-hidden="true">＋</span>
+              <b>Choose a clothing photo</b>
+              <small>JPG or PNG · up to 4 MB</small>
+            </span>
+            <img id="preview" hidden alt="Selected clothing photo" />
+          </button>
+          <input
+            id="file"
+            type="file"
+            accept="image/jpeg,image/png"
+            hidden />
+
+          <div class="add-fields">
+            <div class="field">
+              <label for="itemName">
+                Item title <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="itemName"
+                class="select"
+                type="text"
+                placeholder="e.g. Linen shirt"
+                maxlength="80"
+                required />
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select class="select" id="category">
+                <option>Top</option>
+                <option>Bottom</option>
+                <option>Shoes</option>
+              </select>
+            </div>
+
+            <button id="add" class="btn primary">Add to wardrobe</button>
+            <div id="status" class="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card wardrobe-card" aria-labelledby="wardrobeTitle">
+        <div class="cardhead wardrobe-head">
+          <div>
+            <h2 class="title" id="wardrobeTitle">Your wardrobe</h2>
+            <p class="hint" id="itemCount"></p>
+          </div>
+          <div class="filterbar" id="filters" aria-label="Filter wardrobe"></div>
+        </div>
+        <div class="wardrobegrid" id="wardrobe"></div>
+      </section>
+    </main>
+
+    <div
+      class="modal"
+      id="editModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editTitle">
+      <div class="modalbox">
+        <h2 id="editTitle">Edit wardrobe item</h2>
+        <img id="editImage" alt="Current item photo" />
+
+        <div class="field">
+          <label for="editFile">
+            Replace photo <span class="optional">Optional</span>
+          </label>
+          <input
+            id="editFile"
+            type="file"
+            accept="image/jpeg,image/png"
+            class="select" />
+          <small>Leave blank to keep the current photo.</small>
+        </div>
+
+        <div class="field">
+          <label for="editName">Item title</label>
+          <input id="editName" class="select" maxlength="80" required />
+        </div>
+
+        <div class="field">
+          <label for="editCategory">Category</label>
+          <select id="editCategory" class="select">
+            <option>Top</option>
+            <option>Bottom</option>
+            <option>Shoes</option>
+          </select>
+        </div>
+
+        <div class="modalbuttons">
+          <button class="btn secondary" id="cancelEdit">Cancel</button>
+          <button class="btn primary" id="saveEdit">Save changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="main.js" defer></script>
+  </body>
+</html>
